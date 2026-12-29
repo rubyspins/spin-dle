@@ -50,6 +50,11 @@ jobs:
           [ ! -x ./bin/compat-report-test ] || ./bin/compat-report-test
           ./bin/verify --index
 
+      - name: Check strict mode
+        run: |
+          bundle install --quiet
+          bin/strict
+
       - name: Run the command on both runtimes
         run: |
           spin build spindle

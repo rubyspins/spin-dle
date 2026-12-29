@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+# strict: true
 
 module Spindle
   # A mistake in the arguments, the Procfile or the env file.

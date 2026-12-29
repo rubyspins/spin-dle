@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+# strict: true
 
 require_relative "spindle/version"
 require_relative "spindle/procfile"

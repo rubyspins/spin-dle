@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+# strict: true
 
 module Spindle
   # The `KEY=value` lines of an env file. Errors name the line, never what is on it.

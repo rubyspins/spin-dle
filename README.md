@@ -81,6 +81,6 @@ CMD ["./spindle"]
 - A process that leaves its group (`setsid`, a daemon) is not stopped, except by the container's end.
 - No Windows.
 
-`bin/verify` and `bin/lint` check a change. See [CONTRIBUTING.md](CONTRIBUTING.md).
+`bin/verify`, `bin/lint` and `bin/strict` check a change. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 MIT license.

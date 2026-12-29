@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+# strict: true
 
 module Spindle
   # One started process: the leader of its own process group, and the pipe it writes to.
@@ -41,6 +42,7 @@ module Spindle
       end
       @partial << chunk.byteslice(start, chunk.bytesize - start) if start < chunk.bytesize
       flush(output) if @partial.bytesize > MAX_LINE
+      nil
     rescue IO::WaitReadable
       nil
     rescue IOError, Errno::EIO # EOFError is an IOError
@@ -52,6 +54,7 @@ module Spindle
     def close(output)
       flush(output) unless @partial.empty?
       @io.close
+      nil
     end
 
     def flush(output)

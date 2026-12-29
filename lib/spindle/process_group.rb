@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+# strict: true
 
 module Spindle
   # Signals for a whole process group, named by the pid of its leader.

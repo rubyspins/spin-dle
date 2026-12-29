@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+# strict: true
 
 module Spindle
   # Starts the processes, waits for the first to end or for a signal, and stops the rest.
@@ -73,6 +74,7 @@ module Spindle
       @status = status if @status.nil?
       @output.log("#{reason}, killing what is left")
       @groups.each { |group| ProcessGroup.signal(group, "KILL") }
+      nil
     end
 
     def handle_signals
@@ -103,6 +105,7 @@ module Spindle
       forget_empty_groups
     end
 
+    # strict: allow Spinel has no type for a Process::Status
     def ended(child, status)
       child.exited = true
       code = status.signaled? ? 128 + status.termsig : status.exitstatus
@@ -127,9 +130,10 @@ module Spindle
       return false unless @groups.empty? && @output.empty?
 
       pipes = open_pipes
-      pipes.empty? || IO.select(pipes, nil, nil, 0).nil?
+      pipes.empty? || IO.select(pipes, nil, nil, 0).nil? # strict: allow select answers nil or lists of anything
     end
 
+    # strict: allow a list of pipes has no typed form
     def open_pipes = @children.map(&:io).reject(&:closed?)
 
     def wait_for_events
@@ -140,8 +144,9 @@ module Spindle
       ready = IO.select(reads, writes, nil, @stop_at ? 0.05 : 1.0)
       return unless ready
 
+      # strict: allow select answers nil or lists of anything
       handle_signals if ready[0].include?(@signals.io)
-      @children.each { |child| child.read(@output) if ready[0].include?(child.io) }
+      @children.each { |child| child.read(@output) if ready[0].include?(child.io) } # strict: allow as above
       @output.flush
     end
   end

@@ -36,4 +36,55 @@ module Spindle
     # Runs the command with these arguments and returns its exit status.
     def run: (Array[String] argv) -> Integer
   end
+
+  # What follows is spindle's own machinery, declared so that it stays typed. It may change.
+
+  # One started process and the pipe it writes to.
+  class Child
+    attr_reader name: String
+    attr_reader pid: Integer
+    attr_reader io: IO
+    attr_accessor exited: bool
+
+    def self.start: (Procfile::Entry entry, Hash[String, String] env) -> Child
+    def initialize: (String name, Integer pid, IO io) -> void
+    def read: (Output output) -> void
+  end
+
+  # Labelled lines waiting for stdout.
+  class Output
+    attr_reader closed: bool
+
+    def initialize: (Array[String] names, bool color) -> void
+    def line: (String name, String text) -> void
+    def log: (String text) -> void
+    def empty?: () -> bool
+    def full?: () -> bool
+    def flush: () -> void
+
+    private
+
+    def write: (String entry) -> void
+  end
+
+  module ProcessGroup
+    def self.signal: (Integer id, String name) -> void
+    def self.running?: (Integer id) -> bool
+  end
+
+  class Signals
+    @wakeup: IO
+
+    attr_reader io: IO
+    attr_reader interrupts: Integer
+
+    def initialize: () -> void
+    def trap_all: () -> void
+    def read: () -> String
+  end
+
+  class Supervisor
+    def initialize: (Output output, Float timeout) -> void
+    def run: (Array[Procfile::Entry] entries, Hash[String, String] env) -> Integer
+  end
 end

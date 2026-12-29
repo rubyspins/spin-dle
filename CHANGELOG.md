@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The code says `# strict: true`: [spin-lint](https://github.com/rubyspins/spin-lint) refuses dynamic execution that isn't declared. `sig/` now covers the internal classes too. The command's behavior does not change.
+
 ## 0.1.0
 
 First release: `spindle` runs every process in a `Procfile`, on CRuby and as a native binary.

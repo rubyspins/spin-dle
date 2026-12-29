@@ -2,7 +2,7 @@
 
 ## First contribution walkthrough
 
-1. Install Ruby (>= 3.2), Bundler, and Spinel (`spin` and `spinel` on `PATH`).
+1. Install Ruby (>= 3.4), Bundler, and Spinel (`spin` and `spinel` on `PATH`).
 2. Edit `lib/` and add cases to `test/spindle_test.rb` (and `test/spindle_test.expected`, after checking CRuby's output), or to `integration/` for anything that starts processes.
 3. Run `./bin/verify`. Both CRuby (isolated gem + Bundler) and Spinel (`spin test` + sibling native consumer) must match byte for byte. Run `bin/lint` and `bin/strict` too.
    `integration/edges.rb` checks a built command on this machine, `integration/container.rb` checks it as process 1

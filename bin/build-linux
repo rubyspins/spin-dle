@@ -1,0 +1,20 @@
+#!/bin/sh
+# bin/build-linux [amd64|arm64]: a static spindle for Linux in build/linux-ARCH. Needs spin and Docker.
+set -eu
+cd "$(dirname "$0")/.."
+ARCH=${1:-amd64}
+PACK="build/pack-$ARCH"
+OUT="build/linux-$ARCH"
+rm -rf "$PACK" "$OUT"
+mkdir -p "$OUT"
+"${SPIN:-spin}" pack spindle --out "$PACK"
+# spin pack links every runtime object, so the linker drops what is unused (3.4 MB -> 1.2 MB).
+"${ENGINE:-docker}" run --rm --platform "linux/$ARCH" -v "$PWD/$PACK:/src:ro" -v "$PWD/$OUT:/out" alpine:3.21 sh -euc '
+  apk add -q gcc make musl-dev >/dev/null
+  cp -r /src /build && cd /build
+  make -j"$(nproc)" CC="gcc -static -Os -ffunction-sections -fdata-sections -Wl,--gc-sections" >make.log 2>&1 ||
+    { tail -60 make.log; exit 1; }
+  strip spindle
+  cp spindle /out/spindle'
+rm -rf "$PACK"
+ls -l "$OUT/spindle"

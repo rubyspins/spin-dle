@@ -175,8 +175,9 @@ def discover_package(root, options:)
   gemspec_path = File.join(root, "#{gem_name}.gemspec")
   fail_verify("Missing #{gem_name}.gemspec", options:) unless File.exist?(gemspec_path)
 
-  require_name = gem_name.tr("-", "_")
-  const_name = gem_name.split("-").map(&:capitalize).join
+  # Not derived from the gem's name: spin-dle is only the spelling RubyGems had free.
+  require_name = "spindle"
+  const_name = "Spindle"
   lib_file = File.join(root, "lib", "#{require_name}.rb")
   fail_verify("Missing canonical implementation file lib/#{require_name}.rb", options:) unless File.exist?(lib_file)
 
@@ -222,14 +223,14 @@ def consumer_script(require_spelling, const_name)
   <<~RUBY
     require "#{require_spelling}"
     puts "version=\#{#{const_name}::VERSION}"
-    puts "ascii=\#{#{const_name}.label("ruby")}"
-    puts "unicode=\#{#{const_name}.label("ルビー ruby")}"
-    puts "tags=\#{#{const_name}.join_tags(["ruby", "", "ルビー", nil, "native"])}"
+    entries = #{const_name}::Procfile.parse("web: run --port 1\\n# note\\n\\njobs: work ルビー\\n")
+    puts "entries=\#{entries.map { |entry| "\#{entry.name}>\#{entry.command}" }.join("|")}"
+    puts "env=\#{#{const_name}::EnvFile.parse("A='1 2'\\n")["A"]}"
     begin
-      #{const_name}.label("   ")
-      puts "blank_error=missed"
-    rescue ArgumentError => e
-      puts "blank_error=\#{e.message}"
+      #{const_name}::Procfile.parse("web")
+      puts "error=missed"
+    rescue #{const_name}::Error => e
+      puts "error=\#{e.message}"
     end
   RUBY
 end

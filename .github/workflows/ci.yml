@@ -50,6 +50,19 @@ jobs:
           [ ! -x ./bin/compat-report-test ] || ./bin/compat-report-test
           ./bin/verify --index
 
+      - name: Run the command on both runtimes
+        run: |
+          spin build spindle
+          ruby integration/edges.rb build/bin/spindle
+          ruby integration/edges.rb ruby -Ilib exe/spindle
+
+      - name: Run it as process 1 in a container
+        if: runner.os == 'Linux'
+        run: |
+          bin/build-linux amd64
+          ruby integration/container.rb amd64
+          TEST_MODE=cruby ruby integration/container.rb amd64
+
   upstream-master:
     name: Track upstream matz/spinel master (non-blocking)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

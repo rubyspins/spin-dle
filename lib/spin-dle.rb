@@ -1,3 +1,3 @@
 # frozen_string_literal: true
 
-require_relative "spin_dle"
+require_relative "spindle"

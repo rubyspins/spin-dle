@@ -3,9 +3,9 @@ inherit_gem:
 inherit_mode:
   merge: [Exclude]
 
-# The packaging tools are scripts that run by themselves.
+# The packaging tools and the integration checks are scripts that run by themselves.
 Metrics:
-  Exclude: [bin/**/*]
+  Exclude: [bin/**/*, integration/**/*]
 Style/GlobalVars:
   Exclude: [bin/**/*]
 Lint/DuplicateBranch:

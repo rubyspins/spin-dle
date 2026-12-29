@@ -1,0 +1,28 @@
+version=0.1.0
+init_count=1
+[web] [bin/server --bind 0.0.0.0:80]
+[jobs] [work]
+[ルビー] [echo こんにちは]
+no colon: Procfile line 3: expected `name: command`
+no name: Procfile line 1: expected `name: command`
+no command: Procfile line 1: no command for web
+duplicate: Procfile line 2: web is already defined
+empty: no processes in the Procfile
+PLAIN="a b # c"
+EXPORTED="1"
+SINGLE="a\\n\"b\""
+DOUBLE="a\n\"b\" \\"
+EMPTY=""
+URL="postgres://h/db?x=1"
+env without =: env file line 2: expected KEY=value
+env bad key: env file line 1: expected KEY=value
+spindle 0.1.0
+status=0
+Usage: spindle [options] [name ...]   run every process in the Procfile, or the named ones
+       spindle [options] check        check the Procfile and the env file
+
+  -f FILE            the Procfile (default: Procfile)
+  --env FILE         set the KEY=value lines of FILE for every process
+  --timeout SECONDS  time to stop before being killed (default: 8)
+  --version, --help
+status=0

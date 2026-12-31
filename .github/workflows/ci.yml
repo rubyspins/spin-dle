@@ -70,15 +70,15 @@ jobs:
       - name: Run the command on both runtimes
         run: |
           spin build spindle
-          ruby integration/edges.rb build/bin/spindle
-          ruby integration/edges.rb ruby -Ilib exe/spindle
+          ruby --enable-frozen-string-literal integration/edges.rb build/bin/spindle
+          ruby --enable-frozen-string-literal integration/edges.rb ruby --enable-frozen-string-literal -Ilib exe/spindle
 
       - name: Run it as process 1 in a container
         if: runner.os == 'Linux'
         run: |
           bin/build-linux amd64
-          ruby integration/container.rb amd64
-          TEST_MODE=cruby ruby integration/container.rb amd64
+          ruby --enable-frozen-string-literal integration/container.rb amd64
+          TEST_MODE=cruby ruby --enable-frozen-string-literal integration/container.rb amd64
 
   upstream-master:
     name: Track upstream matz/spinel master (non-blocking)

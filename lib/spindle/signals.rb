@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module Spindle
   # Turns signals into bytes on a pipe, so that IO.select wakes up for them.
   class Signals

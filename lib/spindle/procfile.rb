@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module Spindle
   # A mistake in the arguments, the Procfile or the env file.
   class Error < StandardError; end

@@ -1,4 +1,4 @@
-version=0.1.0
+version=0.1.1
 init_count=1
 [web] [bin/server --bind 0.0.0.0:80]
 [jobs] [work]
@@ -16,7 +16,7 @@ EMPTY=""
 URL="postgres://h/db?x=1"
 env without =: env file line 2: expected KEY=value
 env bad key: env file line 1: expected KEY=value
-spindle 0.1.0
+spindle 0.1.1
 status=0
 Usage: spindle [options] [name ...]   run every process in the Procfile, or the named ones
        spindle [options] check        check the Procfile and the env file

@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module Spindle
   # One started process: the leader of its own process group, and the pipe it writes to.
   class Child

@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module Spindle
   # Labelled lines waiting for stdout. It holds a limited amount, and writing never blocks.
   class Output

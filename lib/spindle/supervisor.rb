@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module Spindle
   # Starts the processes, waits for the first to end or for a signal, and stops the rest.
   #
